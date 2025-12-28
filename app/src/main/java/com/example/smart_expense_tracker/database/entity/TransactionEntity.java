@@ -26,7 +26,12 @@ import androidx.room.PrimaryKey;
         @ForeignKey(entity = CategoryEntity.class, parentColumns = "id", childColumns = "category_id"),
         @ForeignKey(entity = AccountEntity.class, parentColumns = "id", childColumns = "account_id")
     },
-    indices = {@Index("record_time")}
+        indices = {
+                @Index("record_time"),
+                @Index("book_id"),      // 新增 book_id 的索引
+                @Index("category_id"),  // 新增 category_id 的索引
+                @Index("account_id")    // 新增 account_id 的索引，修复警告
+        }
 )
 public class TransactionEntity {
     @PrimaryKey(autoGenerate = true)
