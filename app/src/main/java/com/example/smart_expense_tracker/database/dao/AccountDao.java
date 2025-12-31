@@ -29,4 +29,10 @@ public interface AccountDao {
 
     @Query("UPDATE accounts SET balance = balance + :changeAmount WHERE id = :accountId")
     void updateBalance(int accountId, long changeAmount);
+
+    @Query("UPDATE accounts SET color = :color WHERE id = :accountId")
+    void updateColor(int accountId, int color);
+
+    @Query("SELECT color FROM accounts WHERE id = :accountId LIMIT 1")
+    int getAccountColor(int accountId);
 }
